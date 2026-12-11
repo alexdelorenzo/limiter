@@ -101,7 +101,7 @@ class Limiter(LimiterContextManager):
   ) -> Decorated[P, T] | Limiter:
     if callable(func_or_consume):
       func: Decoratable = cast(Decoratable, func_or_consume)
-      wrapper = limit_calls(self, self.consume, self.bucket)
+      wrapper = limit_calls(self, self.consume, self.bucket, self.jitter, self.units)
 
       return wrapper(func)
 
